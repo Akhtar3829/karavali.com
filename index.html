@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karavali Fish & Grills — Authentic Mangalorean Seafood | Bahrain</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --charcoal:#1a1209;
+  --espresso:#231810;
+  --dark-wood:#2d1f0e;
+  --mahogany:#3d2410;
+  --spice:#8b3a0f;
+  --copper:#b5541a;
+  --amber:#d4782a;
+  --gold:#e8a830;
+  --cream-gold:#f0c060;
+  --ivory:#fdf5e6;
+  --cream:#faf0d7;
+  --warm-white:#fff9f0;
+  --text-body:#e8d5b0;
+  --text-muted:#9a8060;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--charcoal);
+  color:var(--ivory);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+/* Custom cursor */
+.cursor{
+  width:10px;height:10px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;z-index:9999;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid rgba(232,168,48,0.5);
+  border-radius:50%;
+  position:fixed;z-index:9998;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s ease-out,width 0.3s,height 0.3s;
+}
+/* Scrollbar */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--charcoal)}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:2px}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:1;
+  pointer-events:none;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:20px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s,padding 0.4s;
+}
+nav.scrolled{
+  background:rgba(26,18,9,0.97);
+  padding:14px 60px;
+  border-bottom:1px solid rgba(232,168,48,0.12);
+  backdrop-filter:blur(20px);
+}
+.nav-brand{
+  display:flex;align-items:center;gap:14px;
+}
+.nav-fish{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--spice),var(--amber));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 0 20px rgba(212,120,42,0.4);
+}
+.brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  line-height:1.1;
+}
+.brand-tagline{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber);font-weight:300;
+}
+.nav-menu{
+  display:flex;gap:36px;list-style:none;
+}
+.nav-menu a{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-muted);text-decoration:none;
+  transition:color 0.3s;font-weight:500;
+}
+.nav-menu a:hover{color:var(--cream-gold);}
+.nav-reserve{
+  background:transparent;
+  border:1px solid var(--amber);
+  color:var(--amber);
+  padding:10px 26px;border-radius:2px;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:600;cursor:none;text-decoration:none;
+  transition:all 0.3s;
+}
+.nav-reserve:hover{
+  background:var(--amber);
+  color:var(--charcoal);
+  box-shadow:0 0 30px rgba(232,168,48,0.3);
+}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+/* Radial warm glow background */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 60% 50%, rgba(61,36,16,0.95) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 15% 70%, rgba(139,58,15,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(181,84,26,0.15) 0%, transparent 50%),
+    linear-gradient(160deg,#1a1209 0%,#231810 50%,#2d1f0e 100%);
+}
+/* Diagonal spice lines */
+.hero-lines{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.hero-lines::before{
+  content:'';
+  position:absolute;
+  top:-20%;left:-10%;
+  width:140%;height:140%;
+  background:repeating-linear-gradient(
+    -45deg,
+    transparent,transparent 80px,
+    rgba(232,168,48,0.018) 80px,rgba(232,168,48,0.018) 81px
+  );
+}
+/* Animated spice particles */
+.spice-particle{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  animation:floatUp ease-in-out infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:0.3;}
+  100%{transform:translateY(-100vh) rotate(360deg);opacity:0;}
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;padding:0 60px;
+  padding-top:100px;
+  display:grid;grid-template-columns:1fr 480px;gap:80px;align-items:center;
+  width:100%;
+}
+.hero-left{}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(139,58,15,0.25);
+  border:1px solid rgba(232,168,48,0.25);
+  border-radius:30px;padding:7px 18px;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--cream-gold);margin-bottom:28px;
+}
+.hero-stars{
+  font-size:11px;letter-spacing:3px;
+  color:var(--gold);margin-bottom:8px;
+  font-family:'Cormorant Garamond',serif;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,6vw,88px);
+  font-weight:300;line-height:1.0;
+  margin-bottom:0;
+  letter-spacing:-1px;
+}
+.hero h1 strong{
+  font-weight:700;
+  display:block;
+}
+.hero h1 em{
+  font-style:italic;font-weight:300;
+  color:var(--amber);
+  display:block;
+  font-size:0.75em;
+}
+.hero-script{
+  font-family:'Pinyon Script',cursive;
+  font-size:clamp(36px,4vw,56px);
+  color:var(--cream-gold);
+  margin-bottom:28px;
+  display:block;
+  opacity:0.85;
+}
+.hero-desc{
+  font-size:15px;line-height:1.8;
+  color:var(--text-body);
+  max-width:480px;margin-bottom:40px;
+  font-weight:300;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.btn-gold{
+  background:linear-gradient(135deg,var(--amber),var(--gold));
+  color:var(--charcoal);
+  padding:15px 36px;border:none;border-radius:2px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:700;cursor:none;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:transform 0.2s,box-shadow 0.3s;
+  box-shadow:0 4px 30px rgba(232,168,48,0.3);
+}
+.btn-gold:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(232,168,48,0.5);
+}
+.btn-ghost{
+  background:transparent;color:var(--ivory);
+  border:1px solid rgba(253,245,230,0.2);
+  padding:15px 36px;border-radius:2px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:500;cursor:none;text-decoration:none;
+  transition:border-color 0.3s,background 0.3s;
+}
+.btn-ghost:hover{
+  border-color:rgba(232,168,48,0.5);
+  background:rgba(232,168,48,0.05);
+}
+.hero-nums{
+  display:flex;gap:40px;margin-top:50px;
+  padding-top:40px;
+  border-top:1px solid rgba(232,168,48,0.12);
+}
+.hnum{text-align:left;}
+.hnum-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:700;
+  color:var(--cream-gold);line-height:1;
+  display:block;
+}
+.hnum-lbl{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-muted);margin-top:4px;display:block;
+}
+
+/* HERO RIGHT — dish showcase */
+.hero-right{
+  position:relative;display:flex;justify-content:center;align-items:center;
+}
+.dish-ring{
+  width:420px;height:420px;border-radius:50%;
+  position:relative;
+  flex-shrink:0;
+}
+.ring-outer{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(232,168,48,0.15);
+  animation:slowSpin 40s linear infinite;
+}
+.ring-outer::before{
+  content:'';
+  position:absolute;top:-3px;left:50%;transform:translateX(-50%);
+  width:6px;height:6px;background:var(--gold);border-radius:50%;
+}
+.ring-mid{
+  position:absolute;inset:30px;border-radius:50%;
+  border:1px solid rgba(232,168,48,0.08);
+  animation:slowSpin 60s linear infinite reverse;
+}
+.dish-center{
+  position:absolute;inset:60px;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,36,16,0.9) 0%,rgba(26,18,9,0.7) 70%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:110px;
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,0.5),
+    0 0 80px rgba(212,120,42,0.2);
+  overflow:hidden;
+  border:1px solid rgba(232,168,48,0.1);
+}
+.dish-center::after{
+  content:'';
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(232,168,48,0.1) 0%,transparent 60%);
+}
+@keyframes slowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.orbit-item{
+  position:absolute;
+  width:56px;height:56px;
+  background:rgba(45,31,14,0.95);
+  border:1px solid rgba(232,168,48,0.2);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  transition:transform 0.3s,border-color 0.3s;
+  cursor:none;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+.orbit-item:hover{
+  border-color:var(--gold);
+  transform:scale(1.2)!important;
+}
+.oi1{top:-5%;left:50%;transform:translate(-50%,0);}
+.oi2{top:20%;right:-5%;transform:translate(0,-50%);}
+.oi3{bottom:5%;right:10%;transform:translate(0,0);}
+.oi4{bottom:5%;left:10%;transform:translate(0,0);}
+.oi5{top:20%;left:-5%;transform:translate(0,-50%);}
+
+.hero-badge-float{
+  position:absolute;
+  bottom:-20px;right:-10px;
+  background:linear-gradient(135deg,var(--spice),var(--mahogany));
+  border:1px solid rgba(232,168,48,0.3);
+  border-radius:12px;padding:16px 20px;
+  text-align:center;
+  box-shadow:0 8px 40px rgba(0,0,0,0.4);
+}
+.hbf-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:700;color:var(--gold);line-height:1;
+}
+.hbf-txt{font-size:10px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;}
+
+/* ─── DIVIDER ─── */
+.ornamental-divider{
+  text-align:center;
+  padding:16px;color:rgba(232,168,48,0.3);
+  font-size:24px;letter-spacing:16px;
+}
+
+/* ─── SECTION BASE ─── */
+section{padding:110px 60px;}
+.sec-wrap{max-width:1200px;margin:0 auto;}
+.eyebrow{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+}
+.eyebrow::after{
+  content:'';flex:0 0 40px;height:1px;
+  background:linear-gradient(90deg,rgba(212,120,42,0.5),transparent);
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,4.5vw,60px);
+  font-weight:300;line-height:1.08;margin-bottom:18px;
+}
+.sec-title b{font-weight:700;color:var(--cream-gold);}
+.sec-title em{font-style:italic;color:var(--amber);}
+.sec-sub{
+  font-size:15px;color:var(--text-body);
+  max-width:580px;line-height:1.8;font-weight:300;
+}
+
+/* ─── WHY US — HORIZONTAL ─── */
+.why{background:var(--espresso);}
+.why-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  margin-top:64px;
+  border:1px solid rgba(232,168,48,0.08);
+  border-radius:4px;overflow:hidden;
+}
+.why-card{
+  background:var(--dark-wood);
+  padding:44px 32px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.why-card:hover{background:rgba(61,36,16,0.8);}
+.why-card::before{
+  content:'';
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transition:width 0.5s;
+}
+.why-card:hover::before{width:100%;}
+.wc-icon{font-size:44px;margin-bottom:18px;display:block;}
+.wc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;
+  color:var(--cream);margin-bottom:10px;
+  letter-spacing:0.5px;
+}
+.wc-desc{font-size:13px;color:var(--text-muted);line-height:1.7;font-weight:300;}
+
+/* ─── MENU ─── */
+.menu-sec{background:var(--charcoal);}
+.menu-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:50px;flex-wrap:wrap;gap:24px;
+}
+.menu-tabs{
+  display:flex;gap:0;
+  border:1px solid rgba(232,168,48,0.15);
+  border-radius:4px;overflow:hidden;
+  flex-wrap:wrap;
+}
+.mtab{
+  padding:13px 24px;background:transparent;
+  border:none;border-right:1px solid rgba(232,168,48,0.1);
+  color:var(--text-muted);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;cursor:none;
+  transition:all 0.3s;white-space:nowrap;font-weight:500;
+}
+.mtab:last-child{border-right:none;}
+.mtab.on{
+  background:linear-gradient(135deg,var(--spice),var(--mahogany));
+  color:var(--cream-gold);
+}
+.mtab:hover:not(.on){background:rgba(45,31,14,0.6);color:var(--ivory);}
+
+.mpanel{display:none;}
+.mpanel.on{display:block;}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:12px;
+}
+.mitem{
+  background:var(--espresso);
+  border:1px solid rgba(232,168,48,0.06);
+  border-radius:4px;padding:18px 22px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:border-color 0.3s,transform 0.2s,background 0.3s;
+  position:relative;overflow:hidden;
+}
+.mitem::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--amber),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.mitem:hover{
+  border-color:rgba(232,168,48,0.2);
+  transform:translateX(4px);
+  background:rgba(45,31,14,0.8);
+}
+.mitem:hover::before{opacity:1;}
+.mi-name{font-size:14px;font-weight:600;color:var(--ivory);margin-bottom:3px;}
+.mi-sub{font-size:12px;color:var(--text-muted);}
+.mi-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--gold);
+  white-space:nowrap;padding-left:16px;
+}
+.sprice{
+  font-size:10px;background:rgba(139,58,15,0.3);
+  color:var(--amber);border:1px solid rgba(139,58,15,0.4);
+  border-radius:20px;padding:3px 12px;letter-spacing:1px;text-transform:uppercase;
+}
+.fish-varieties{
+  margin-top:20px;
+  background:rgba(45,31,14,0.5);
+  border:1px solid rgba(232,168,48,0.1);
+  border-radius:4px;padding:20px 24px;
+}
+.fv-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
+.fv-text{font-size:13px;color:var(--text-muted);line-height:2.2;}
+.fv-text span{
+  background:rgba(61,36,16,0.8);
+  border:1px solid rgba(232,168,48,0.1);
+  border-radius:20px;padding:2px 12px;
+  display:inline-block;margin:2px 4px;
+  color:var(--text-body);font-size:12px;
+}
+
+/* ─── AMBIENCE ─── */
+.ambience{background:var(--dark-wood);}
+.amb-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  grid-template-rows:320px 240px;
+  gap:12px;margin-top:50px;
+  border-radius:4px;overflow:hidden;
+}
+.amb-cell{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.4s;
+}
+.amb-cell:hover{transform:scale(1.02);z-index:2;}
+.amb-cell:first-child{grid-row:span 2;}
+.amb-bg{
+  position:absolute;inset:0;
+  transition:transform 0.6s;
+}
+.amb-cell:hover .amb-bg{transform:scale(1.05);}
+.amb-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,18,9,0.85) 0%,transparent 50%);
+  opacity:0;transition:opacity 0.3s;
+}
+.amb-cell:hover .amb-overlay{opacity:1;}
+.amb-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 24px;transform:translateY(100%);
+  transition:transform 0.3s;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;color:var(--cream);
+}
+.amb-cell:hover .amb-label{transform:translateY(0);}
+.amb-emoji{font-size:80px;opacity:0.6;position:relative;}
+.amb-cell:first-child .amb-emoji{font-size:130px;opacity:0.5;}
+
+/* Gradient fills for cells */
+.ac1{background:linear-gradient(135deg,rgba(61,36,16,0.9),rgba(139,58,15,0.3),rgba(26,18,9,1));}
+.ac2{background:linear-gradient(135deg,rgba(45,31,14,0.9),rgba(61,36,16,0.7));}
+.ac3{background:linear-gradient(135deg,rgba(26,18,9,0.9),rgba(61,36,16,0.6));}
+.ac4{background:linear-gradient(135deg,rgba(45,31,14,0.9),rgba(26,18,9,0.8));}
+.ac5{background:linear-gradient(135deg,rgba(61,36,16,0.9),rgba(45,31,14,0.7));}
+
+/* ─── REVIEWS ─── */
+.reviews{background:var(--espresso);}
+.reviews-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;
+}
+.rev-card{
+  background:var(--dark-wood);
+  border:1px solid rgba(232,168,48,0.08);
+  border-radius:4px;padding:32px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s,transform 0.2s;
+}
+.rev-card:hover{
+  border-color:rgba(232,168,48,0.2);
+  transform:translateY(-6px);
+}
+.rev-card::after{
+  content:'"';
+  position:absolute;top:-10px;right:16px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:120px;color:rgba(232,168,48,0.05);
+  line-height:1;pointer-events:none;
+}
+.rev-stars{color:var(--gold);font-size:13px;margin-bottom:16px;letter-spacing:3px;}
+.rev-text{
+  font-size:14px;color:var(--text-body);line-height:1.8;
+  font-style:italic;font-family:'Cormorant Garamond',serif;
+  font-size:16px;margin-bottom:24px;font-weight:300;
+}
+.rev-author{display:flex;align-items:center;gap:14px;}
+.rev-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--spice),var(--mahogany));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;
+  border:1px solid rgba(232,168,48,0.2);
+}
+.rev-name{font-weight:600;font-size:14px;color:var(--ivory);}
+.rev-meta{font-size:11px;color:var(--text-muted);margin-top:2px;}
+
+/* ─── CONTACT / INFO ─── */
+.contact{
+  background:linear-gradient(160deg,var(--charcoal) 0%,var(--dark-wood) 60%,var(--espresso) 100%);
+  position:relative;overflow:hidden;
+}
+.contact::before{
+  content:'';position:absolute;
+  top:-30%;right:-20%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,58,15,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+  position:relative;z-index:2;
+}
+.info-group{margin-bottom:36px;}
+.ig-label{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:12px;
+}
+.ig-val{
+  font-size:16px;color:var(--ivory);line-height:1.7;font-weight:300;
+}
+.ig-val a{color:var(--cream-gold);text-decoration:none;}
+.ig-val a:hover{color:var(--gold);}
+.hours-table{width:100%;}
+.hrow{
+  display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid rgba(232,168,48,0.06);
+  font-size:13px;color:var(--text-muted);
+}
+.hrow.today{color:var(--cream-gold);}
+.hrow.today .hday::before{
+  content:'→ ';color:var(--amber);
+}
+.htime{color:var(--ivory);}
+.hrow.today .htime{color:var(--gold);}
+
+.features-pills{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+}
+.fpill{
+  font-size:11px;
+  background:rgba(45,31,14,0.8);
+  border:1px solid rgba(232,168,48,0.1);
+  border-radius:20px;padding:5px 14px;
+  color:var(--text-body);
+}
+
+/* Map visual */
+.map-box{
+  background:var(--espresso);
+  border:1px solid rgba(232,168,48,0.1);
+  border-radius:4px;overflow:hidden;
+}
+.map-visual{
+  height:280px;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(139,58,15,0.2) 0%,transparent 60%),
+    linear-gradient(135deg,var(--dark-wood),var(--mahogany));
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  position:relative;
+}
+/* Grid lines for map feel */
+.map-visual::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(232,168,48,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(232,168,48,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.map-pin{font-size:48px;animation:pinBounce 2s ease-in-out infinite;}
+@keyframes pinBounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.map-name{
+  font-family:'Cormorant Garamond',serif;font-size:15px;
+  letter-spacing:3px;color:var(--cream-gold);position:relative;z-index:1;
+}
+.map-addr{font-size:12px;color:var(--text-muted);position:relative;z-index:1;text-align:center;padding:0 20px;}
+.map-footer{
+  padding:18px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(232,168,48,0.08);
+}
+.map-link{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber);text-decoration:none;
+  display:flex;align-items:center;gap:6px;
+  transition:color 0.3s;
+}
+.map-link:hover{color:var(--gold);}
+.map-coords{font-size:11px;color:var(--text-muted);}
+
+/* ─── CTA BANNER ─── */
+.cta-banner{
+  background:linear-gradient(135deg,var(--spice) 0%,var(--mahogany) 40%,var(--dark-wood) 100%);
+  padding:100px 60px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(232,168,48,0.1) 0%,transparent 70%);
+}
+.cta-banner::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    -45deg,transparent,transparent 60px,
+    rgba(0,0,0,0.03) 60px,rgba(0,0,0,0.03) 61px
+  );
+}
+.cta-inner{position:relative;z-index:2;}
+.cta-script{
+  font-family:'Pinyon Script',cursive;
+  font-size:clamp(32px,4vw,52px);
+  color:rgba(253,245,230,0.7);margin-bottom:12px;
+}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,5vw,68px);
+  font-weight:300;line-height:1.1;margin-bottom:24px;
+  color:var(--cream);
+}
+.cta-title b{font-weight:700;}
+.cta-sub{
+  font-size:15px;color:rgba(253,245,230,0.7);
+  max-width:480px;margin:0 auto 44px;line-height:1.8;font-weight:300;
+}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.wa-btn{
+  background:linear-gradient(135deg,#25d366,#1a9e4f);
+  color:white;border:none;padding:16px 44px;
+  border-radius:2px;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:700;cursor:none;text-decoration:none;
+  display:inline-flex;align-items:center;gap:12px;
+  transition:transform 0.2s,box-shadow 0.3s;
+  box-shadow:0 4px 30px rgba(37,211,102,0.3);
+}
+.wa-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,0.5);}
+.call-btn{
+  background:transparent;color:var(--cream);
+  border:1px solid rgba(253,245,230,0.3);
+  padding:16px 44px;border-radius:2px;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:500;cursor:none;text-decoration:none;
+  transition:border-color 0.3s,background 0.3s;
+}
+.call-btn:hover{border-color:rgba(253,245,230,0.6);background:rgba(253,245,230,0.05);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:#0e0a05;
+  padding:60px 60px 30px;
+  border-top:1px solid rgba(232,168,48,0.08);
+}
+.foot-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;
+  margin-bottom:40px;
+}
+.foot-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  letter-spacing:3px;margin-bottom:16px;
+}
+.foot-desc{font-size:13px;color:var(--text-muted);line-height:1.8;max-width:300px;font-weight:300;}
+.foot-rating{
+  margin-top:20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;color:var(--gold);
+}
+.flink-head{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:20px;
+}
+.flinks{list-style:none;}
+.flinks li{margin-bottom:10px;}
+.flinks a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color 0.3s;font-weight:300;}
+.flinks a:hover{color:var(--cream-gold);}
+.foot-bottom{
+  max-width:1200px;margin:0 auto;
+  padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--text-muted);
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.fade-up.in{opacity:1;transform:translateY(0);}
+.fade-up.d1{transition-delay:0.1s;}
+.fade-up.d2{transition-delay:0.2s;}
+.fade-up.d3{transition-delay:0.3s;}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  nav.scrolled{padding:12px 24px;}
+  .nav-menu{display:none;}
+  section{padding:70px 24px;}
+  .hero-inner{grid-template-columns:1fr;padding:0 24px;padding-top:100px;}
+  .hero-right{display:none;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .amb-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .amb-cell:first-child{grid-column:span 2;}
+  .reviews-row{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;gap:32px;}
+  .foot-bottom{flex-direction:column;gap:8px;text-align:center;}
+  .cta-banner{padding:70px 24px;}
+  .menu-header{flex-direction:column;align-items:flex-start;}
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- SPICE PARTICLES -->
+<canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <div class="nav-fish">🐟</div>
+    <div>
+      <div class="brand-name">Karavali</div>
+      <div class="brand-tagline">Fish &amp; Grills · Bahrain</div>
+    </div>
+  </div>
+  <ul class="nav-menu">
+    <li><a href="#why">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#ambience">Ambience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="https://wa.me/97313110048" class="nav-reserve">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-pill">🇧🇭 Bahrain's Premier Seafood Destination</div>
+      <div class="hero-stars">★★★★★ &nbsp;Rated 4.9 by 5,838 Guests</div>
+      <h1>
+        <strong>Karavali</strong>
+        <em>Fish &amp; Grills</em>
+      </h1>
+      <span class="hero-script">Authentic Mangalorean Flavours</span>
+      <p class="hero-desc">
+        From the spice-rich coastline of Karnataka — freshly caught seafood, hand-ground marinades, and a heritage of coastal cooking that has made Karavali a legend in Bahrain since its founding.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/97313110048" class="btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Reserve via WhatsApp
+        </a>
+        <a href="#menu" class="btn-ghost">Explore Menu</a>
+      </div>
+      <div class="hero-nums">
+        <div class="hnum"><span class="hnum-val">4.9★</span><span class="hnum-lbl">Rating</span></div>
+        <div class="hnum"><span class="hnum-val">5,838</span><span class="hnum-lbl">Reviews</span></div>
+        <div class="hnum"><span class="hnum-val">15+</span><span class="hnum-lbl">Fish Varieties</span></div>
+        <div class="hnum"><span class="hnum-val">11AM</span><span class="hnum-lbl">Opens Daily</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="dish-ring">
+        <div class="ring-outer"></div>
+        <div class="ring-mid"></div>
+        <div class="dish-center">🦞</div>
+        <div class="orbit-item oi1">🐟</div>
+        <div class="orbit-item oi2">🦐</div>
+        <div class="orbit-item oi3">🔥</div>
+        <div class="orbit-item oi4">🌿</div>
+        <div class="orbit-item oi5">🦀</div>
+      </div>
+      <div class="hero-badge-float">
+        <div class="hbf-num">BHD 5</div>
+        <div class="hbf-txt">Starts from</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornamental-divider">— ✦ —</div>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="sec-wrap">
+    <div class="eyebrow fade-up">The Karavali Promise</div>
+    <h2 class="sec-title fade-up">Why Bahrain <b>Loves</b> Us</h2>
+    <div class="why-grid fade-up">
+      <div class="why-card">
+        <span class="wc-icon">🐟</span>
+        <div class="wc-title">Daily Fresh Catch</div>
+        <p class="wc-desc">King fish, Hamour, Sea bream, Salmon & 15+ varieties. Every plate is ocean-fresh, every single day.</p>
+      </div>
+      <div class="why-card">
+        <span class="wc-icon">🌿</span>
+        <div class="wc-title">Hand-Ground Spices</div>
+        <p class="wc-desc">Our signature marinades are ground fresh each morning — the secret behind that unforgettable coastal taste.</p>
+      </div>
+      <div class="why-card">
+        <span class="wc-icon">🔥</span>
+        <div class="wc-title">Live Charcoal Grills</div>
+        <p class="wc-desc">Premium cuts slow-grilled over real charcoal. Chicken, Lamb & Beef with that perfect smoky char.</p>
+      </div>
+      <div class="why-card">
+        <span class="wc-icon">🏮</span>
+        <div class="wc-title">Stunning Ambience</div>
+        <p class="wc-desc">Beautiful outdoor terrace, warm lighting & coastal art — an experience that's as memorable as the food.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="sec-wrap">
+    <div class="menu-header">
+      <div>
+        <div class="eyebrow fade-up">Our Specialties</div>
+        <h2 class="sec-title fade-up">The <b>Full Menu</b></h2>
+      </div>
+      <div class="menu-tabs">
+        <button class="mtab on" onclick="switchMenu('sf',this)">🦐 Seafood</button>
+        <button class="mtab" onclick="switchMenu('fp',this)">🐟 Fish</button>
+        <button class="mtab" onclick="switchMenu('pc',this)">🦞 Prawns &amp; Crab</button>
+        <button class="mtab" onclick="switchMenu('gr',this)">🔥 Grills</button>
+        <button class="mtab" onclick="switchMenu('br',this)">🍚 Biriyani</button>
+        <button class="mtab" onclick="switchMenu('vg',this)">🥗 Veg</button>
+      </div>
+    </div>
+
+    <div class="mpanel on" id="mp-sf">
+      <div class="menu-grid">
+        <div class="mitem"><div><div class="mi-name">Prawns Golden Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Pepper Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Dry Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Squid Pepper Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Squid Golden Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Squid Dry Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Crab Dry Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Pepper Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Rawa Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Dry Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Finger Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Mixed Seafood Starter</div><div class="mi-sub">Golden · Pepper · Dry</div></div><span class="sprice">Seasonal</span></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mp-fp">
+      <div class="menu-grid">
+        <div class="mitem"><div><div class="mi-name">Fish Tawa Red</div><div class="mi-sub">Hand-ground red masala</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Tawa Green</div><div class="mi-sub">Coastal green masala</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Butter Garlic Tawa</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Fish Masala Fry</div></div><span class="sprice">Seasonal</span></div>
+      </div>
+      <div class="fish-varieties">
+        <div class="fv-label">✦ Available Fish Varieties</div>
+        <div class="fv-text">
+          <span>King Fish</span><span>Sardine</span><span>Mackerel</span><span>Sheri</span>
+          <span>Sea Bream</span><span>Sea Bass</span><span>Melugu</span><span>Hamam</span>
+          <span>Salmon</span><span>Koddai</span><span>Butter Fish</span><span>Red Snapper</span>
+          <span>Silver Fish</span><span>Lady Fish</span><span>Sole Fish</span><span>Pompret</span>
+          <span>Hamour</span><span>Safi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mp-pc">
+      <div class="menu-grid">
+        <div class="mitem"><div><div class="mi-name">Prawns Ghee Roast</div><div class="mi-sub">Green — coastal signature</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Tawa Fry Red</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Tawa Fry Green</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Pulimunchi Masala</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Sukka</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Butter Garlic</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Crab Ghee Roast Green</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Crab Masala Fry</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Crab Sukka</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Squid Ghee Roast Green</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Squid Masala Fry Red</div></div><span class="sprice">Seasonal</span></div>
+        <div class="mitem"><div><div class="mi-name">Squid Sukka</div></div><span class="sprice">Seasonal</span></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mp-gr">
+      <div class="menu-grid">
+        <div class="mitem"><div><div class="mi-name">Chicken Alfaham</div><div class="mi-sub">Quarter · Half · Full</div></div><div class="mi-price">1.00–3.85 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Tikka</div><div class="mi-sub">Quarter · Half · Full</div></div><div class="mi-price">1.00–3.85 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Afghani Tikka</div></div><div class="mi-price">1.900 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Anarkali</div><div class="mi-sub">Half · Full</div></div><div class="mi-price">2.40–4.10 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Drum Stick</div></div><div class="mi-price">2.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Wings Angara</div></div><div class="mi-price">1.800 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Lamb Chops Grill / Tawa</div><div class="mi-sub">2pcs · 4pcs</div></div><div class="mi-price">2.00–3.30 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Beef Chops Grill / Tawa</div></div><div class="mi-price">3.800 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Beef Tikka</div></div><div class="mi-price">1.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Mutton Tikka</div></div><div class="mi-price">1.800 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Mutton Seekh Kabab</div></div><div class="mi-price">1.800 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Seekh Kabab</div></div><div class="mi-price">1.500 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Baked Chicken</div></div><div class="mi-price">2.500 BD</div></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mp-br">
+      <div class="menu-grid">
+        <div class="mitem"><div><div class="mi-name">Chicken Biriyani</div></div><div class="mi-price">1.300 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Fish Biriyani</div></div><div class="mi-price">1.800 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Biriyani</div></div><div class="mi-price">1.900 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Mutton Biriyani</div></div><div class="mi-price">1.950 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Beef Biriyani</div></div><div class="mi-price">1.800 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Spl Mixed Seafood Biriyani</div><div class="mi-sub">2 Person · 4 Person</div></div><div class="mi-price">5.50–9.50 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Chicken Mandi</div><div class="mi-sub">Quarter · Half · Full</div></div><div class="mi-price">1.45–5.60 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Prawns Mandi</div></div><div class="mi-price">2.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Seafood Thali</div><div class="mi-sub">Complete coastal meal</div></div><div class="mi-price">2.500 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Spl Nonveg Thali</div></div><div class="mi-price">2.500 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Fish Curry Meal</div></div><div class="mi-price">1.000 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Ghee Rice</div></div><div class="mi-price">0.850 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Kori Rotti</div><div class="mi-sub">Karavali coastal bread</div></div><div class="mi-price">2.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Neer Dosa</div><div class="mi-sub">Signature appam</div></div><div class="mi-price">0.075 BD</div></div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="mp-vg">
+      <div class="menu-grid">
+        <div class="mitem"><div><div class="mi-name">Fresh Green Salad</div></div><div class="mi-price">1.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Thai Honey Mango Salad</div></div><div class="mi-price">1.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Karavali Spl Green Salad</div></div><div class="mi-price">1.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Mixed Seafood Soup</div></div><div class="mi-price">1.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Crab Kanthari Soup</div></div><div class="mi-price">1.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Cream of Mushroom Soup</div></div><div class="mi-price">1.400 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Paneer Ghee Roast</div></div><div class="mi-price">2.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Paneer Butter Masala</div></div><div class="mi-price">2.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Mushroom Ghee Roast</div></div><div class="mi-price">2.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Paneer Chilli</div></div><div class="mi-price">1.600 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Dal Fry</div></div><div class="mi-price">1.200 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Karavali Special Naan</div></div><div class="mi-price">0.500 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Butter Garlic Naan</div></div><div class="mi-price">0.400 BD</div></div>
+        <div class="mitem"><div><div class="mi-name">Karavali Special Beef Curry</div><div class="mi-sub">Friday Only — signature</div></div><div class="mi-price">2.800 BD</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENCE -->
+<section class="ambience" id="ambience">
+  <div class="sec-wrap">
+    <div class="eyebrow fade-up">Our Space</div>
+    <h2 class="sec-title fade-up">Dine in <b>Beauty</b></h2>
+    <p class="sec-sub fade-up">A stunning outdoor terrace with warm lights, butterfly murals, and the aroma of coastal spices in the air.</p>
+    <div class="amb-grid fade-up">
+      <div class="amb-cell ac1">
+        <span class="amb-emoji">🏮</span>
+        <div class="amb-overlay"></div>
+        <div class="amb-label">Outdoor Terrace</div>
+      </div>
+      <div class="amb-cell ac2">
+        <span class="amb-emoji">🦞</span>
+        <div class="amb-overlay"></div>
+        <div class="amb-label">Signature Platters</div>
+      </div>
+      <div class="amb-cell ac3">
+        <span class="amb-emoji">🔥</span>
+        <div class="amb-overlay"></div>
+        <div class="amb-label">Live Grill Station</div>
+      </div>
+      <div class="amb-cell ac4">
+        <span class="amb-emoji">🌿</span>
+        <div class="amb-overlay"></div>
+        <div class="amb-label">Fresh Ingredients</div>
+      </div>
+      <div class="amb-cell ac5">
+        <span class="amb-emoji">🦋</span>
+        <div class="amb-overlay"></div>
+        <div class="amb-label">Art &amp; Ambience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="sec-wrap">
+    <div class="eyebrow fade-up">Guest Testimonials</div>
+    <h2 class="sec-title fade-up"><b>★★★★★</b> — <em>4.9</em> out of 5</h2>
+    <p class="sec-sub fade-up">5,838 guests have fallen in love with Karavali. Here's what some of them say.</p>
+    <div class="reviews-row fade-up">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"I have never had such delicious authentic Mangalorean food ever. The fish tawa and ghee roast prawns are absolutely outstanding — a taste I will remember forever."</p>
+        <div class="rev-author">
+          <div class="rev-av">R</div>
+          <div><div class="rev-name">Rupam Phukan</div><div class="rev-meta">Food 5 · Service 5 · Atmosphere 5 · BHD 5–10</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"I love the seafood here especially seabass and seabream tawa green and red. The ambience with the butterfly art wall is one-of-a-kind. Truly special."</p>
+        <div class="rev-author">
+          <div class="rev-av">S</div>
+          <div><div class="rev-name">Shan Ravi</div><div class="rev-meta">Food 5 · Service 5 · Atmosphere 5</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Truly a fantastic experience from start to finish. The place all lit up, bringing such a wonderful coastal atmosphere to Bahrain. Authentic flavors, impeccable service."</p>
+        <div class="rev-author">
+          <div class="rev-av">A</div>
+          <div><div class="rev-name">Albin Achankunju</div><div class="rev-meta">24 Reviews in Manama</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="visit">
+  <div class="sec-wrap">
+    <div class="eyebrow fade-up">Find Us</div>
+    <h2 class="sec-title fade-up">Visit <b>Karavali</b></h2>
+    <div class="contact-grid fade-up">
+      <div>
+        <div class="info-group">
+          <div class="ig-label">📍 Address</div>
+          <div class="ig-val">Shop No 6, Building No 13<br>Road No 39, Block 339<br>Um Al Hasam Ave, Bahrain<br><br><span style="color:var(--amber);font-size:14px;">Located inside Moon Plaza Hotel</span></div>
+        </div>
+        <div class="info-group">
+          <div class="ig-label">📞 Phone &amp; WhatsApp</div>
+          <div class="ig-val"><a href="tel:+97313110048">+973 1311 0048</a><br><a href="https://wa.me/97313110048" style="color:var(--amber);">WhatsApp Available ✅</a></div>
+        </div>
+        <div class="info-group">
+          <div class="ig-label">🕐 Opening Hours</div>
+          <table class="hours-table">
+            <tr class="hrow today"><td class="hday">Wednesday</td><td class="htime">11:00 – 00:00</td></tr>
+            <tr class="hrow"><td class="hday">Thursday</td><td class="htime">11:00 – 01:00</td></tr>
+            <tr class="hrow"><td class="hday">Friday</td><td class="htime">11:00 – 01:00</td></tr>
+            <tr class="hrow"><td class="hday">Saturday</td><td class="htime">11:00 – 00:00</td></tr>
+            <tr class="hrow"><td class="hday">Sunday</td><td class="htime">11:00 – 00:00</td></tr>
+            <tr class="hrow"><td class="hday">Monday</td><td class="htime">11:00 – 00:00</td></tr>
+            <tr class="hrow"><td class="hday">Tuesday</td><td class="htime">11:00 – 00:00</td></tr>
+          </table>
+        </div>
+        <div class="info-group">
+          <div class="ig-label">✅ Services Available</div>
+          <div class="features-pills">
+            <span class="fpill">Drive-through</span><span class="fpill">Dine-in</span>
+            <span class="fpill">Takeaway</span><span class="fpill">Private Dining</span>
+            <span class="fpill">Wi-Fi</span><span class="fpill">Outdoor Seating</span>
+            <span class="fpill">Late-Night Food</span><span class="fpill">All You Can Eat</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="map-box">
+          <div class="map-visual">
+            <div class="map-pin">📍</div>
+            <div class="map-name">KARAVALI FISH &amp; GRILLS</div>
+            <div class="map-addr">Moon Plaza Hotel, Um Al Hasam Ave<br>Manama, Bahrain</div>
+          </div>
+          <div class="map-footer">
+            <a href="https://maps.google.com/?q=Karavali+Fish+Grills+Bahrain" target="_blank" class="map-link">↗ Open in Google Maps</a>
+            <span class="map-coords">Manama, Bahrain 🇧🇭</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-script">Experience the Difference</div>
+    <h2 class="cta-title">Your Table is <b>Waiting</b></h2>
+    <p class="cta-sub">Reservations are recommended, especially on weekends. WhatsApp us now and we'll ensure the perfect coastal dining experience awaits you.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/97313110048" class="wa-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp: +973 1311 0048
+      </a>
+      <a href="tel:+97313110048" class="call-btn">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">🐟 KARAVALI</div>
+      <p class="foot-desc">Bahrain's most-loved authentic Mangalorean restaurant. Every dish is a journey to the sun-drenched Karavali coastline of Karnataka.</p>
+      <div class="foot-rating">★★★★★ 4.9 · 5,838 Reviews</div>
+    </div>
+    <div>
+      <div class="flink-head">Navigate</div>
+      <ul class="flinks">
+        <li><a href="#why">Our Story</a></li>
+        <li><a href="#menu">Full Menu</a></li>
+        <li><a href="#ambience">Ambience</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="flink-head">Contact</div>
+      <ul class="flinks">
+        <li><a href="tel:+97313110048">+973 1311 0048</a></li>
+        <li><a href="https://wa.me/97313110048">WhatsApp Us</a></li>
+        <li><a href="https://maps.google.com/?q=Karavali+Fish+Grills+Bahrain">Google Maps</a></li>
+        <li><a href="#">Moon Plaza Hotel, Bahrain</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Karavali Fish &amp; Grills. All rights reserved.</span>
+    <span style="color:var(--amber);">Bahrain's #1 Mangalorean Seafood ✦</span>
+  </div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';});
+});
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ─── CANVAS PARTICLES ───
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+const pts=[];
+for(let i=0;i<60;i++){
+  pts.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5+0.3,
+    vx:(Math.random()-0.5)*0.3,
+    vy:-Math.random()*0.4-0.1,
+    a:Math.random(),
+    life:Math.random()*200+100,
+    maxLife:300,
+  });
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.life--;
+    if(p.life<0){p.y=canvas.height+10;p.x=Math.random()*canvas.width;p.life=p.maxLife;}
+    const alpha=Math.min(p.life/50,1)*0.25;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(232,168,48,${alpha})`;ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ─── MENU TABS ───
+function switchMenu(id,btn){
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('mp-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ─── SCROLL REVEAL ───
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
